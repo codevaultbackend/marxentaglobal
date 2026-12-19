@@ -1,0 +1,737 @@
+/* ==========================================
+   MERXENTA - QUOTATION PAGE
+========================================== */
+
+.quotationPage {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f3e9;
+  color: #202020;
+  font-family: "Outfit", sans-serif;
+}
+
+.quotationPage * {
+  box-sizing: border-box;
+}
+
+.pageContainer {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 160px 120px 100px;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.pageHeader {
+  max-width: 780px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.pageBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 20px;
+  border: 1px solid #9d2177;
+  border-radius: 99px;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: #9d2177;
+}
+
+.pageHeading {
+  margin: 20px 0 16px;
+
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.pageDescription {
+  max-width: 620px;
+  margin: 0 auto;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  color: #666666;
+}
+
+/* ==========================================
+   MAIN FORM CARD
+========================================== */
+
+.formCard {
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+  padding: 40px;
+
+  background: #ffffff;
+  border: 1px solid #e4e0d7;
+  border-radius: 24px;
+}
+
+.formFieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ==========================================
+   STEP INDICATOR
+========================================== */
+
+.stepIndicator {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+
+  border-bottom: 1px solid #e9e6de;
+}
+
+.stepItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  position: relative;
+}
+
+.stepCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  background: #f5f3e9;
+  border: 1px solid #e4e0d7;
+  border-radius: 50%;
+
+  font-size: 16px;
+  font-weight: 500;
+  color: #777777;
+}
+
+.activeStep {
+  background: #9d2177;
+  border-color: #9d2177;
+  color: #ffffff;
+}
+
+.stepLabel {
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ==========================================
+   FORM SECTION
+========================================== */
+
+.formSection {
+  width: 100%;
+}
+
+.sectionHeading {
+  margin: 0 0 8px;
+
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.sectionDescription {
+  margin: 0 0 28px;
+
+  font-size: 15px;
+  line-height: 1.6;
+  color: #666666;
+}
+
+/* ==========================================
+   BUSINESS SELECTION
+========================================== */
+
+.businessGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.businessCard {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  width: 100%;
+  padding: 20px;
+
+  border: 1px solid #e4e0d7;
+  border-radius: 14px;
+
+  background: #ffffff;
+  color: #202020;
+
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.businessCard:hover {
+  border-color: #9d2177;
+  background: #fcf8fb;
+}
+
+.selectedBusiness {
+  border-color: #9d2177;
+  background: #fdf5fa;
+}
+
+.businessIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+
+  background: #f5e5ef;
+  border-radius: 12px;
+
+  color: #9d2177;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.businessContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.businessContent h3 {
+  margin: 0 0 4px;
+
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.businessCategory {
+  font-size: 13px;
+  font-weight: 500;
+  color: #9d2177;
+}
+
+.businessContent p {
+  margin: 6px 0 0;
+
+  font-size: 13px;
+  line-height: 1.5;
+  color: #666666;
+}
+
+.selectionCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+
+  border: 1px solid #d5d1c8;
+  border-radius: 50%;
+
+  font-size: 13px;
+}
+
+.selectedBusiness .selectionCircle {
+  background: #9d2177;
+  border-color: #9d2177;
+  color: #ffffff;
+}
+
+/* ==========================================
+   FORM FIELDS
+========================================== */
+
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.fieldGroup,
+.fullWidth {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.fieldGroup label,
+.fullWidth label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #202020;
+}
+
+.fieldsGrid input,
+.fieldsGrid select,
+.fieldsGrid textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+
+  padding: 14px 16px;
+
+  border: 1px solid #dedbd1;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 14px;
+  color: #202020;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fieldsGrid textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.fieldsGrid input::placeholder,
+.fieldsGrid textarea::placeholder {
+  color: #999999;
+}
+
+.fieldsGrid input:focus,
+.fieldsGrid select:focus,
+.fieldsGrid textarea:focus {
+  border-color: #9d2177;
+  box-shadow: 0 0 0 3px rgba(157, 33, 119, 0.08);
+}
+
+/* ==========================================
+   REVIEW SECTION
+========================================== */
+
+.reviewCard {
+  margin-bottom: 20px;
+  padding: 24px;
+
+  border: 1px solid #e4e0d7;
+  border-radius: 14px;
+
+  background: #faf9f5;
+}
+
+.reviewCard h3 {
+  margin: 0 0 16px;
+
+  font-size: 18px;
+  font-weight: 500;
+  color: #9d2177;
+}
+
+.reviewRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+
+  padding: 12px 0;
+  border-bottom: 1px solid #e4e0d7;
+
+  font-size: 14px;
+}
+
+.reviewRow:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.reviewRow span {
+  color: #666666;
+  flex: 1;
+}
+
+.reviewRow strong {
+  max-width: 60%;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ==========================================
+   CONSENT
+========================================== */
+
+.consentLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-top: 24px;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  cursor: pointer;
+}
+
+.consentLabel input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+
+  margin-top: 3px;
+  accent-color: #9d2177;
+}
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.errorMessage {
+  margin-top: 24px;
+  padding: 14px 16px;
+
+  border: 1px solid #f2c4c4;
+  border-radius: 8px;
+
+  background: #fff2f2;
+  color: #b42318;
+
+  font-size: 14px;
+}
+
+/* ==========================================
+   FORM BUTTONS
+========================================== */
+
+.formActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-top: 32px;
+  padding-top: 24px;
+
+  border-top: 1px solid #e9e6de;
+}
+
+.nextButton,
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 50px;
+  padding: 12px 28px;
+
+  border-radius: 99px;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.nextButton {
+  margin-left: auto;
+
+  border: 1px solid #9d2177;
+  background: #9d2177;
+  color: #ffffff;
+}
+
+.nextButton:hover {
+  background: #7e195f;
+}
+
+.nextButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.backButton {
+  border: 1px solid #dedbd1;
+  background: transparent;
+  color: #202020;
+}
+
+.backButton:hover {
+  border-color: #9d2177;
+  color: #9d2177;
+}
+
+/* ==========================================
+   SUCCESS PAGE
+========================================== */
+
+.successCard {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 48px;
+
+  border: 1px solid #e4e0d7;
+  border-radius: 24px;
+
+  background: #ffffff;
+  text-align: center;
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 24px;
+
+  background: #9d2177;
+  border-radius: 50%;
+
+  color: #ffffff;
+  font-size: 32px;
+}
+
+.successHeading {
+  margin: 0 0 16px;
+
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.successDescription {
+  margin: 0 0 24px;
+
+  font-size: 16px;
+  line-height: 1.6;
+  color: #666666;
+}
+
+.referenceCard {
+  padding: 20px;
+  margin: 24px 0;
+
+  background: #f5f3e9;
+  border-radius: 12px;
+}
+
+.referenceCard p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.homeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 28px;
+
+  background: #9d2177;
+  border-radius: 99px;
+
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.businessCard:focus-visible,
+.nextButton:focus-visible,
+.backButton:focus-visible,
+.homeButton:focus-visible {
+  outline: 2px solid #9d2177;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .pageContainer {
+    padding: 140px 40px 80px;
+  }
+
+  .pageHeading {
+    font-size: 46px;
+  }
+
+  .formCard {
+    padding: 32px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .pageContainer {
+    padding: 120px 20px 60px;
+  }
+
+  .pageHeader {
+    margin-bottom: 32px;
+  }
+
+  .pageHeading {
+    font-size: 36px;
+  }
+
+  .pageDescription {
+    font-size: 14px;
+  }
+
+  .formCard {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .stepIndicator {
+    gap: 8px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+  }
+
+  .stepCircle {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .stepLabel {
+    font-size: 10px;
+  }
+
+  .sectionHeading {
+    font-size: 24px;
+  }
+
+  .sectionDescription {
+    font-size: 14px;
+  }
+
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .businessCard {
+    padding: 16px 12px;
+    gap: 12px;
+  }
+
+  .businessIcon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    font-size: 14px;
+  }
+
+  .businessContent h3 {
+    font-size: 16px;
+  }
+
+  .businessContent p {
+    font-size: 12px;
+  }
+
+  .nextButton,
+  .backButton {
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+
+  .reviewCard {
+    padding: 16px;
+  }
+
+  .reviewRow {
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .successCard {
+    padding: 32px 20px;
+  }
+
+  .successHeading {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 380px) {
+  .formActions {
+    flex-wrap: wrap;
+  }
+
+  .nextButton {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .businessCard,
+  .nextButton,
+  .backButton,
+  .fieldsGrid input,
+  .fieldsGrid select,
+  .fieldsGrid textarea {
+    transition: none;
+  }
+}

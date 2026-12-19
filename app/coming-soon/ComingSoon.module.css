@@ -1,0 +1,157 @@
+.section {
+  width: 100%;
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px;
+  background-color: #f5f3e9;
+  font-family: "Outfit", sans-serif;
+  color: #202020;
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 1px solid rgba(157, 33, 119, 0.25);
+  border-radius: 99px;
+  background-color: rgba(157, 33, 119, 0.06);
+  color: #9d2177;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.brandName {
+  margin: 24px 0 12px;
+  color: #9d2177;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 130%;
+}
+
+.heading {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: -0.04em;
+  color: #202020;
+}
+
+.description {
+  width: 100%;
+  max-width: 520px;
+  margin: 24px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 160%;
+  color: #666666;
+}
+
+.homeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 32px;
+  padding: 5px 5px 5px 24px;
+  border: 1px solid #9d2177;
+  border-radius: 99px;
+  background-color: #9d2177;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #9d2177;
+  transition: transform 0.3s ease;
+}
+
+.homeButton:hover {
+  background-color: transparent;
+  color: #9d2177;
+}
+
+.homeButton:hover .arrow {
+  transform: rotate(-35deg);
+}
+
+.homeButton:focus-visible {
+  outline: 2px solid #9d2177;
+  outline-offset: 4px;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .heading {
+    font-size: 52px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .section {
+    min-height: 65vh;
+    padding: 80px 24px;
+  }
+
+  .heading {
+    font-size: 42px;
+  }
+
+  .brandName {
+    font-size: 20px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .heading {
+    font-size: 36px;
+  }
+
+  .section {
+    padding: 64px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homeButton,
+  .arrow {
+    transition: none;
+  }
+
+  .homeButton:hover .arrow {
+    transform: none;
+  }
+}

@@ -386,7 +386,6 @@
   .container {
     grid-template-columns: 1fr;
     row-gap: 36px;
-
     padding: 60px 24px 72px;
   }
 

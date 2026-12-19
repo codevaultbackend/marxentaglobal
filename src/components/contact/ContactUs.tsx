@@ -72,10 +72,10 @@ export default function ContactUs() {
               </h2>
 
               <a
-                href="mailto:Hello@merxenta.com"
+                href="mailto:krishna@merxentaglobal.com"
                 className={styles.cardValue}
               >
-                Hello@merxenta.com
+                krishna@merxentaglobal.com
               </a>
             </article>
 
@@ -87,10 +87,10 @@ export default function ContactUs() {
               </h2>
 
               <a
-                href="tel:+911144011440"
+                href="tel:+91 99534 66366"
                 className={styles.cardValue}
               >
-                +91 11440-11440
+                +91 99534 66366
               </a>
             </article>
 
@@ -122,7 +122,7 @@ export default function ContactUs() {
               <p className={styles.cardValue}>
                 Monday — Friday
                 <br />
-                9:00 AM – 6:00 PM
+                10:00 AM – 7:00 PM
               </p>
             </article>
 

@@ -1,0 +1,303 @@
+/* ==========================================
+   MERXENTA - LEGAL COMING SOON PAGE
+========================================== */
+
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 80vh;
+
+  padding: 150px 24px 100px;
+
+  box-sizing: border-box;
+
+  background-color: #f5f3e9;
+  color: #202020;
+
+  font-family: "Outfit", sans-serif;
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 800px;
+
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+/* ==========================================
+   PAGE BADGE
+========================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 24px;
+
+  border: 1px solid rgba(157, 33, 119, 0.25);
+  border-radius: 99px;
+
+  background-color: rgba(157, 33, 119, 0.06);
+
+  font-family: "Outfit", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 130%;
+
+  color: #9d2177;
+}
+
+/* ==========================================
+   MAIN HEADING
+========================================== */
+
+.heading {
+  margin: 24px 0 0;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 80px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: -0.04em;
+
+  color: #202020;
+}
+
+.heading span {
+  color: #9d2177;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.description {
+  width: 100%;
+  max-width: 540px;
+
+  margin: 24px 0 0;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 160%;
+  letter-spacing: 0;
+
+  color: #666666;
+}
+
+/* ==========================================
+   BACK TO HOME BUTTON
+========================================== */
+
+.homeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  min-height: 52px;
+
+  margin-top: 32px;
+  padding: 4px 4px 4px 24px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #9d2177;
+  border-radius: 99px;
+
+  background-color: #9d2177;
+  color: #ffffff;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 130%;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* ==========================================
+   BUTTON ARROW
+========================================== */
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+
+  border-radius: 50%;
+
+  background-color: #ffffff;
+  color: #9d2177;
+
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.arrow svg {
+  display: block;
+
+  width: 20px;
+  height: 20px;
+}
+
+/* ==========================================
+   BUTTON HOVER
+========================================== */
+
+.homeButton:hover {
+  background-color: transparent;
+  color: #9d2177;
+}
+
+.homeButton:hover .arrow {
+  background-color: #9d2177;
+  color: #ffffff;
+
+  transform: rotate(-35deg);
+}
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.homeButton:focus-visible {
+  outline: 2px solid #9d2177;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   SMALL LAPTOP
+========================================== */
+
+@media (max-width: 1199px) {
+  .heading {
+    font-size: 72px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .section {
+    min-height: 75vh;
+
+    padding: 140px 40px 80px;
+  }
+
+  .heading {
+    font-size: 64px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .section {
+    min-height: 70vh;
+
+    padding: 120px 24px 80px;
+  }
+
+  .heading {
+    margin-top: 20px;
+
+    font-size: 52px;
+  }
+
+  .description {
+    margin-top: 20px;
+
+    font-size: 15px;
+  }
+
+  .badge {
+    font-size: 13px;
+
+    padding: 8px 20px;
+  }
+
+  .homeButton {
+    margin-top: 28px;
+
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .section {
+    padding: 110px 20px 64px;
+  }
+
+  .heading {
+    font-size: 42px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 160%;
+  }
+
+  .homeButton {
+    gap: 20px;
+  }
+
+  .arrow {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .homeButton,
+  .arrow {
+    transition: none;
+  }
+
+  .homeButton:hover .arrow {
+    transform: none;
+  }
+}

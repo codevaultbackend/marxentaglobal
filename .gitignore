@@ -60,35 +60,23 @@ out/
 !.env.example
 node_modules/
 .next/
-
-# Git backups
-.git-backup/
-.git-history-backup/
+# Environment variables
+.env
+.env.local
+.env-local
+.env.*
+!.env.example
 
 # Dependencies
 node_modules/
 
-# Build output
+# Next.js
 .next/
 out/
-dist/
-build/
 
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Deployment
+# Vercel
 .vercel/
 
-# Logs
-*.log
-
-# Cache
-.cache/
-.turbo/
-
-# System files
-.DS_Store
-Thumbs.db
+# Credentials
+service-account.json
+credentials.json

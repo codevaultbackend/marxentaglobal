@@ -1,10 +1,12 @@
-
 import Link from "next/link";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section
+      className={styles.hero}
+      aria-labelledby="hero-title"
+    >
       {/* Background Video */}
       <video
         className={styles.heroVideo}
@@ -28,14 +30,25 @@ export default function Hero() {
       <div className={styles.heroContainer}>
         <div className={styles.heroContent}>
           {/* Main Heading */}
-          <h1 id="hero-title" className={styles.heroHeading}>
+          <h1
+            id="hero-title"
+            className={styles.heroHeading}
+          >
             <span className={styles.headingLine}>
-              <span className={styles.scriptText}>Built</span>
-              <span className={styles.normalText}>on belief</span>
+              <span className={styles.scriptText}>
+                Built
+              </span>
+
+              <span className={styles.normalText}>
+                on belief
+              </span>
             </span>
 
             <span className={styles.headingLine}>
-              <span className={styles.normalText}>Driven by</span>
+              <span className={styles.normalText}>
+                Driven by
+              </span>
+
               <span className={styles.scriptText}>
                 possibility
               </span>
@@ -53,9 +66,13 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <div className={styles.heroActions}>
-            <Link href="/about" className={styles.aboutButton}>
+            {/* Request a Quote Button */}
+            <Link
+              href="/request-quote"
+              className={styles.aboutButton}
+            >
               <span className={styles.buttonText}>
-                About Merxenta
+                Request a Quote
               </span>
 
               <span className={styles.buttonCircle}>
@@ -78,11 +95,12 @@ export default function Hero() {
               </span>
             </Link>
 
+            {/* About Merxenta Button */}
             <Link
-              href="/services"
+              href="/about"
               className={styles.exploreButton}
             >
-              Explore Businesses
+              About Merxenta
             </Link>
           </div>
         </div>
