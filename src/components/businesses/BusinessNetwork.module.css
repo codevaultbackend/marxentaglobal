@@ -54,6 +54,7 @@
 
 /* ==========================================
    BASE CONNECTION LINES
+   SAME STYLE FOR ALL FIVE LINES
 ========================================== */
 
 .connectionBase {
@@ -62,17 +63,7 @@
   stroke-width: 1;
   stroke-linecap: round;
 
-  opacity: 0.35;
-}
-
-/* ==========================================
-   CENTER VIBHUSHNAM CONNECTION
-========================================== */
-
-.centerConnection {
-  stroke: #E9A4BD;
-  stroke-width: 1.5;
-  opacity: 0.8;
+  opacity: 0.30;
 }
 
 /* ==========================================
@@ -82,7 +73,7 @@
 .connectionFlow {
   fill: none;
 
-  stroke-width: 2;
+  stroke-width: 1.5;
   stroke-linecap: round;
 
   stroke-dasharray: 12 88;
@@ -96,10 +87,12 @@
 ========================================== */
 
 .isVisible .connectionFlow {
-  opacity: 1;
-
   animation: networkFlow 3s linear infinite;
 }
+
+/* ==========================================
+   SMOOTH LINE FLOW ANIMATION
+========================================== */
 
 @keyframes networkFlow {
   0% {
@@ -108,29 +101,17 @@
   }
 
   10% {
-    opacity: 1;
+    opacity: 0.8;
   }
 
   90% {
-    opacity: 1;
+    opacity: 0.8;
   }
 
   100% {
     stroke-dashoffset: 0;
     opacity: 0;
   }
-}
-
-/* ==========================================
-   TRAVELING PINK STREAK
-========================================== */
-
-.travelingLight {
-  opacity: 0;
-}
-
-.isVisible .travelingLight {
-  opacity: 1;
 }
 
 /* ==========================================
@@ -348,7 +329,6 @@
 ========================================== */
 
 @media (max-width: 1439px) {
-
   .networkCanvas {
     left: 50%;
     margin-left: -720px;
@@ -360,7 +340,6 @@
 ========================================== */
 
 @media (max-width: 991px) {
-
   .networkSection {
     min-height: 620px;
   }
@@ -376,7 +355,6 @@
 ========================================== */
 
 @media (max-width: 767px) {
-
   .networkSection {
     min-height: 480px;
   }
@@ -392,7 +370,6 @@
 ========================================== */
 
 @media (max-width: 480px) {
-
   .networkSection {
     min-height: 390px;
   }
@@ -408,15 +385,10 @@
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
   .connectionFlow {
     animation: none !important;
-    opacity: 0.4;
+    opacity: 0.3;
     stroke-dasharray: none;
-  }
-
-  .travelingLight {
-    display: none;
   }
 
   .businessCard {

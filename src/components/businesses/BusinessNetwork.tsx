@@ -5,6 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./BusinessNetwork.module.css";
 
+/* ==========================================
+   BUSINESS DATA
+========================================== */
+
 const businesses = [
   {
     id: "mps",
@@ -58,12 +62,20 @@ const businesses = [
   },
 ];
 
+/* ==========================================
+   SVG CONFIGURATION
+========================================== */
+
 const SVG_WIDTH = 1440;
 const SVG_HEIGHT = 720;
 
 const SOURCE_X = 720;
 const SOURCE_Y = 202;
 const TARGET_Y = 542;
+
+/* ==========================================
+   GENERATE CONNECTION PATH
+========================================== */
 
 function getConnectionPath(targetX: number) {
   const difference = targetX - SOURCE_X;
@@ -76,9 +88,18 @@ function getConnectionPath(targetX: number) {
   `;
 }
 
+/* ==========================================
+   BUSINESS NETWORK COMPONENT
+========================================== */
+
 export default function BusinessNetwork() {
   const sectionRef = useRef<HTMLElement | null>(null);
+
   const [isVisible, setIsVisible] = useState(false);
+
+  /* =====================================
+     INTERSECTION OBSERVER
+  ===================================== */
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -120,133 +141,91 @@ export default function BusinessNetwork() {
           aria-hidden="true"
         >
           <defs>
+            {/* =====================================
+                LIGHT BASE LINE GRADIENT
+            ===================================== */}
+
             <linearGradient
               id="networkBaseGradient"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
+              gradientUnits="userSpaceOnUse"
+              x1="0"
+              y1={SOURCE_Y}
+              x2="0"
+              y2={TARGET_Y}
             >
-              <stop offset="0%" stopColor="#E9A4BD" />
-              <stop offset="50%" stopColor="#E8D4B9" />
-              <stop offset="100%" stopColor="#B9A8EF" />
+              <stop
+                offset="0%"
+                stopColor="#E9A4BD"
+              />
+
+              <stop
+                offset="50%"
+                stopColor="#E8D4B9"
+              />
+
+              <stop
+                offset="100%"
+                stopColor="#B9A8EF"
+              />
             </linearGradient>
+
+            {/* =====================================
+                ANIMATED LINE GRADIENT
+            ===================================== */}
 
             <linearGradient
               id="networkFlowGradient"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
+              gradientUnits="userSpaceOnUse"
+              x1="0"
+              y1={SOURCE_Y}
+              x2="0"
+              y2={TARGET_Y}
             >
-              <stop offset="0%" stopColor="#F3B5CF" />
-              <stop offset="45%" stopColor="#E9C1A6" />
-              <stop offset="100%" stopColor="#BDA9F6" />
+              <stop
+                offset="0%"
+                stopColor="#F3B5CF"
+              />
+
+              <stop
+                offset="45%"
+                stopColor="#E9C1A6"
+              />
+
+              <stop
+                offset="100%"
+                stopColor="#BDA9F6"
+              />
             </linearGradient>
-
-            {/* PINK STREAK GRADIENT */}
-            <linearGradient
-              id="networkStreakGradient"
-              x1="0%"
-              y1="0%"
-              x2="0%"
-              y2="100%"
-            >
-              <stop offset="0%" stopColor="#F9B5E9" stopOpacity="0" />
-              <stop offset="25%" stopColor="#F38BDA" stopOpacity="0.6" />
-              <stop offset="50%" stopColor="#E44BC1" stopOpacity="1" />
-              <stop offset="75%" stopColor="#F38BDA" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#F9B5E9" stopOpacity="0" />
-            </linearGradient>
-
-            <filter
-              id="networkGlow"
-              x="-100%"
-              y="-100%"
-              width="300%"
-              height="300%"
-            >
-              <feGaussianBlur stdDeviation="3" />
-            </filter>
-
-            <filter
-              id="networkStreakGlow"
-              x="-200%"
-              y="-100%"
-              width="500%"
-              height="300%"
-            >
-              <feGaussianBlur stdDeviation="4" />
-            </filter>
           </defs>
+
+          {/* =====================================
+              ALL FIVE CONNECTIONS
+              SAME STYLE AND SAME ANIMATION
+          ===================================== */}
 
           {businesses.map((business) => {
             const targetX = business.left + 49;
+
             const path = getConnectionPath(targetX);
 
             return (
               <g key={business.id}>
-                {/* BASE CONNECTION */}
+                {/* STATIC BASE CONNECTION */}
+
                 <path
                   d={path}
-                  className={`${styles.connectionBase} ${
-                    business.id === "vibhushnam"
-                      ? styles.centerConnection
-                      : ""
-                  }`}
+                  className={styles.connectionBase}
                   stroke="url(#networkBaseGradient)"
                 />
 
-                {/* ANIMATED LINE */}
+                {/* FLOWING CONNECTION LINE */}
+
                 <path
                   d={path}
                   className={styles.connectionFlow}
                   stroke="url(#networkFlowGradient)"
                   pathLength={100}
                 />
-
-                {/* PINK GLOWING STREAK */}
-                <g className={styles.travelingLight}>
-                  {/* SOFT OUTER GLOW */}
-                  <rect
-                    x="-4"
-                    y="-13"
-                    width="8"
-                    height="26"
-                    rx="4"
-                    fill="#EC75D3"
-                    opacity="0.65"
-                    filter="url(#networkStreakGlow)"
-                  />
-
-                  {/* MAIN PINK STREAK */}
-                  <rect
-                    x="-1.8"
-                    y="-11"
-                    width="3.6"
-                    height="22"
-                    rx="1.8"
-                    fill="url(#networkStreakGradient)"
-                  />
-
-                  {/* BRIGHT CENTER */}
-                  <rect
-                    x="-0.65"
-                    y="-7"
-                    width="1.3"
-                    height="14"
-                    rx="0.65"
-                    fill="#FFE2FA"
-                    opacity="0.95"
-                  />
-
-                  <animateMotion
-                    dur="3s"
-                    repeatCount="indefinite"
-                    rotate="auto"
-                    path={path}
-                  />
-                </g>
               </g>
             );
           })}
@@ -279,6 +258,7 @@ export default function BusinessNetwork() {
               <span className={styles.scriptText}>
                 Creating
               </span>{" "}
+
               <span className={styles.normalText}>
                 value across
               </span>
@@ -288,6 +268,7 @@ export default function BusinessNetwork() {
               <span className={styles.normalText}>
                 Everyday
               </span>{" "}
+
               <span className={styles.scriptText}>
                 life
               </span>
@@ -328,7 +309,6 @@ export default function BusinessNetwork() {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

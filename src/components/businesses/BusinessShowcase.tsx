@@ -67,6 +67,10 @@ const businesses: Business[] = [
   },
 ];
 
+/* ==========================================
+   ANIMATION HELPERS
+========================================== */
+
 const clamp = (
   value: number,
   min = 0,
@@ -86,6 +90,7 @@ const smoothstep = (value: number) => {
 
 /* ==========================================
    IMAGE POSITIONS
+   ALL VALUES UNCHANGED
 ========================================== */
 
 const POSITIONS = {
@@ -126,10 +131,6 @@ function interpolatePosition(
   };
 }
 
-/* ==========================================
-   IMAGE POSITION ANIMATION
-========================================== */
-
 function getImagePosition(
   relative: number
 ): Position {
@@ -154,10 +155,6 @@ function getImagePosition(
     : POSITIONS.right;
 }
 
-/* ==========================================
-   CIRCULAR BUSINESS INDEX
-========================================== */
-
 function wrapIndex(index: number) {
   return (
     (index % businesses.length + businesses.length) %
@@ -165,12 +162,27 @@ function wrapIndex(index: number) {
   );
 }
 
+/* ==========================================
+   ANIMATION SETTINGS
+========================================== */
+
+const ANIMATION_DURATION = 480;
+
+/* ==========================================
+   MAIN COMPONENT
+========================================== */
+
 export default function BusinessShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
+
   const progressRef = useRef(0);
+  const targetRef = useRef(0);
+  const animationFrameRef = useRef(0);
 
   const [progress, setProgress] = useState(0);
   const [canvasScale, setCanvasScale] = useState(1);
+
+  const maxIndex = businesses.length - 1;
 
   /* ==========================================
      RESPONSIVE CANVAS SCALE
@@ -196,89 +208,178 @@ export default function BusinessShowcase() {
 
     window.addEventListener("resize", updateScale);
 
-    return () =>
-      window.removeEventListener("resize", updateScale);
+    return () => {
+      window.removeEventListener(
+        "resize",
+        updateScale
+      );
+    };
   }, []);
 
   /* ==========================================
-     SCROLL PROGRESS
+     NORMAL SCROLL FLOW
 
-     DOWN SCROLL:
-       FORWARD ANIMATION
-
-     UP SCROLL:
-       REVERSE ANIMATION
-
+     NO PREVENT DEFAULT
      NO SCROLL LOCK
-     NO AUTOMATIC SCROLL JUMP
+     NO WHEEL INTERCEPTION
+     NO COOLDOWN
+
+     FORWARD AND REVERSE SCROLL
+     BOTH WORK NATURALLY
   ========================================== */
 
   useEffect(() => {
     const section = sectionRef.current;
+
     if (!section) return;
 
-    let frame = 0;
+    let scrollFrame = 0;
+
+    const animateTo = (target: number) => {
+      const nextTarget = clamp(
+        target,
+        0,
+        maxIndex
+      );
+
+      if (
+        Math.abs(nextTarget - targetRef.current) <
+        0.0001
+      ) {
+        return;
+      }
+
+      targetRef.current = nextTarget;
+
+      cancelAnimationFrame(
+        animationFrameRef.current
+      );
+
+      const start = progressRef.current;
+      const startTime = performance.now();
+
+      const animate = (now: number) => {
+        const elapsed = now - startTime;
+
+        const t = clamp(
+          elapsed / ANIMATION_DURATION
+        );
+
+        const eased = smoothstep(t);
+
+        const value = lerp(
+          start,
+          nextTarget,
+          eased
+        );
+
+        progressRef.current = value;
+        setProgress(value);
+
+        if (t < 1) {
+          animationFrameRef.current =
+            requestAnimationFrame(animate);
+        } else {
+          progressRef.current = nextTarget;
+          setProgress(nextTarget);
+        }
+      };
+
+      animationFrameRef.current =
+        requestAnimationFrame(animate);
+    };
+
+    /* ==========================================
+       READ REAL BROWSER SCROLL POSITION
+    ========================================== */
 
     const updateProgress = () => {
-      const rect = section.getBoundingClientRect();
+      const rect =
+        section.getBoundingClientRect();
 
       const scrollDistance =
         section.offsetHeight - window.innerHeight;
 
-      if (scrollDistance <= 0) return;
+      if (scrollDistance <= 0) {
+        animateTo(0);
+        return;
+      }
 
-      const nextProgress = clamp(
+      const sectionProgress = clamp(
         -rect.top / scrollDistance
       );
 
-      if (
-        Math.abs(
-          nextProgress - progressRef.current
-        ) > 0.0001
-      ) {
-        progressRef.current = nextProgress;
-        setProgress(nextProgress);
-      }
+      /* ======================================
+         SNAP TO NEAREST BUSINESS
+
+         0 = VIBHUSHANAM
+         1 = JAGSOME
+         2 = QUICK CARGO
+         3 = FAST RESPONSE
+         4 = MPS
+      ====================================== */
+
+      const nextIndex = Math.round(
+        sectionProgress * maxIndex
+      );
+
+      animateTo(nextIndex);
     };
 
     const onScroll = () => {
-      if (frame) return;
+      if (scrollFrame) return;
 
-      frame = requestAnimationFrame(() => {
-        frame = 0;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
         updateProgress();
       });
     };
 
     updateProgress();
 
-    window.addEventListener("scroll", onScroll, {
-      passive: true,
-    });
+    window.addEventListener(
+      "scroll",
+      onScroll,
+      { passive: true }
+    );
 
-    window.addEventListener("resize", onScroll);
+    window.addEventListener(
+      "resize",
+      onScroll
+    );
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
+      window.removeEventListener(
+        "scroll",
+        onScroll
+      );
+
+      window.removeEventListener(
+        "resize",
+        onScroll
+      );
+
+      cancelAnimationFrame(scrollFrame);
+
+      cancelAnimationFrame(
+        animationFrameRef.current
+      );
     };
-  }, []);
+  }, [maxIndex]);
 
   /* ==========================================
-     CURRENT SCROLL STATE
+     CURRENT ANIMATION STATE
   ========================================== */
 
-  const maxIndex = businesses.length - 1;
-
-  const scrollPosition = progress * maxIndex;
+  const scrollPosition = progress;
 
   const activeIndex = Math.min(
     maxIndex,
     Math.floor(scrollPosition + 0.5)
   );
 
-  const currentBusiness = businesses[activeIndex];
+  const currentBusiness =
+    businesses[activeIndex];
 
   /* ==========================================
      TEXT ANIMATION
@@ -305,8 +406,13 @@ export default function BusinessShowcase() {
      Last slide has no next image.
   ========================================== */
 
-  const baseIndex = Math.floor(scrollPosition);
-  const transitionProgress = scrollPosition - baseIndex;
+  const baseIndex = Math.min(
+    maxIndex,
+    Math.floor(scrollPosition)
+  );
+
+  const transitionProgress =
+    scrollPosition - baseIndex;
 
   const visibleImages = [
     ...(baseIndex > 0
@@ -314,7 +420,9 @@ export default function BusinessShowcase() {
           {
             key: `previous-${baseIndex}`,
             business:
-              businesses[wrapIndex(baseIndex - 1)],
+              businesses[
+                wrapIndex(baseIndex - 1)
+              ],
             position: POSITIONS.left,
             opacity:
               1 - smoothstep(transitionProgress),
@@ -334,18 +442,16 @@ export default function BusinessShowcase() {
       zIndex: 11,
     },
 
-    /* =====================================
-       NEXT IMAGE
-
-       HIDE WHEN MPS IS ACTIVE
-    ===================================== */
+  
 
     ...(baseIndex < maxIndex
       ? [
           {
             key: `next-${baseIndex}`,
             business:
-              businesses[wrapIndex(baseIndex + 1)],
+              businesses[
+                wrapIndex(baseIndex + 1)
+              ],
             position: getImagePosition(
               1 - transitionProgress
             ),
@@ -366,7 +472,9 @@ export default function BusinessShowcase() {
           {
             key: `upcoming-${baseIndex}`,
             business:
-              businesses[wrapIndex(baseIndex + 2)],
+              businesses[
+                wrapIndex(baseIndex + 2)
+              ],
             position: POSITIONS.right,
             opacity: smoothstep(
               transitionProgress
@@ -399,6 +507,10 @@ export default function BusinessShowcase() {
     </svg>
   );
 
+  /* ==========================================
+     COMPONENT JSX
+  ========================================== */
+
   return (
     <section
       ref={sectionRef}
@@ -411,7 +523,6 @@ export default function BusinessShowcase() {
             transform: `scale(${canvasScale})`,
           }}
         >
-
           {/* =====================================
               MAIN HEADING
           ===================================== */}
@@ -535,7 +646,6 @@ export default function BusinessShowcase() {
               </p>
             ))}
           </div>
-
         </div>
       </div>
     </section>

@@ -1,4 +1,3 @@
-
 /* ==========================================
    MERXENTA - FOOTER
 ========================================== */
@@ -12,7 +11,6 @@
 
 /* ==========================================
    NEWSLETTER SECTION
-   Figma: 1440px × 291px
 ========================================== */
 
 .newsletterSection {
@@ -31,18 +29,19 @@
   width: 100%;
   max-width: 1440px;
   min-height: 291px;
+
   margin: 0 auto;
   padding: 80px 120px;
 }
 
 /* ==========================================
    NEWSLETTER HEADING
-   Outfit Medium - 36px
 ========================================== */
 
 .newsletterHeading {
   width: 100%;
   max-width: 620px;
+
   margin: 0;
 
   font-family: "Outfit", sans-serif;
@@ -77,8 +76,6 @@
 
 /* ==========================================
    EMAIL INPUT
-   336px × 52px
-   Radius: 99px
 ========================================== */
 
 .newsletterForm {
@@ -100,12 +97,14 @@
 
 .emailInput {
   flex: 1;
+
   width: 100%;
   min-width: 0;
   height: 100%;
 
   border: none;
   outline: none;
+
   background: transparent;
 
   font-family: "Outfit", sans-serif;
@@ -129,7 +128,6 @@
 
 /* ==========================================
    SUBSCRIBE BUTTON
-   36px × 36px
 ========================================== */
 
 .subscribeButton {
@@ -166,19 +164,26 @@
 
 .formMessage {
   margin: 10px 0 0;
+
   font-size: 13px;
   line-height: 130%;
+
   color: #ffffff;
 }
 
 .srOnly {
   position: absolute;
+
   width: 1px;
   height: 1px;
+
   padding: 0;
   margin: -1px;
+
   overflow: hidden;
+
   clip: rect(0, 0, 0, 0);
+
   white-space: nowrap;
   border: 0;
 }
@@ -200,6 +205,7 @@
 
   width: 100%;
   max-width: 1440px;
+
   margin: 0 auto;
   padding: 80px 120px;
 }
@@ -219,24 +225,27 @@
 
 .logoLink {
   display: inline-flex;
+
   width: 140px;
   height: 124px;
 }
 
 .logo {
   display: block;
+
   width: 140px;
   height: 124px;
+
   object-fit: contain;
 }
 
 /* ==========================================
    BRAND DESCRIPTION
-   Outfit Regular - 14px
 ========================================== */
 
 .brandDescription {
   max-width: 340px;
+
   margin: 16px 0 0;
 
   font-family: "Outfit", sans-serif;
@@ -296,6 +305,7 @@
 
 /* ==========================================
    FOOTER NAVIGATION
+   ONLY QUICK LINKS AND BUSINESS
 ========================================== */
 
 .footerNavigation {
@@ -306,7 +316,6 @@
 
 /* ==========================================
    FOOTER LINK COLUMN
-   Figma: 146px
 ========================================== */
 
 .linkColumn {
@@ -318,12 +327,12 @@
   min-height: 180px;
 
   padding-left: 16px;
+
   border-left: 1px solid #dedbd1;
 }
 
 /* ==========================================
    LINK HEADING
-   Outfit Medium - 20px
 ========================================== */
 
 .linkHeading {
@@ -349,12 +358,12 @@
 
   margin: 0;
   padding: 0;
+
   list-style: none;
 }
 
 /* ==========================================
    FOOTER LINKS
-   Outfit Regular - 14px
 ========================================== */
 
 .footerLink {
@@ -378,7 +387,6 @@
 
 /* ==========================================
    FOOTER BOTTOM
-   Figma: 1440px × 97px
 ========================================== */
 
 .footerBottom {
@@ -386,6 +394,7 @@
   min-height: 97px;
 
   border-top: 1px solid #dedbd1;
+
   background-color: #f5f3e9;
 }
 
@@ -404,13 +413,11 @@
 }
 
 /* ==========================================
-   BOTTOM TEXT
-   Outfit Regular - 14px
+   COPYRIGHT AND POWERED BY
 ========================================== */
 
 .copyright,
-.poweredBy,
-.cookieButton {
+.poweredBy {
   margin: 0;
 
   font-family: "Outfit", sans-serif;
@@ -422,20 +429,72 @@
   color: #202020;
 }
 
+.poweredBy {
+  white-space: nowrap;
+}
+
 .poweredName {
   color: inherit;
 }
 
-.cookieButton {
-  padding: 0;
-  border: none;
-  background: transparent;
+/* ==========================================
+   LEGAL LINKS
+   PRIVACY POLICY AND TERMS & CONDITIONS
+========================================== */
 
-  cursor: pointer;
+.legalLinks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  gap: 12px;
 }
 
-.cookieButton:hover {
+.legalLinkItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.legalLink {
+  display: inline-block;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 130%;
+  letter-spacing: 0;
+
+  color: #202020;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.3s ease;
+}
+
+.legalLink:hover {
   color: #9d2177;
+}
+
+.legalDivider {
+  font-family: "Outfit", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+
+  color: #b5b2a8;
+}
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.footerLink:focus-visible,
+.legalLink:focus-visible,
+.socialIcon:focus-visible {
+  outline: 2px solid #9d2177;
+  outline-offset: 4px;
 }
 
 /* ==========================================
@@ -472,6 +531,12 @@
   .bottomContainer {
     padding-left: 72px;
     padding-right: 72px;
+    gap: 20px;
+  }
+
+  .legalLinks,
+  .legalLinkItem {
+    gap: 10px;
   }
 }
 
@@ -505,6 +570,7 @@
   .footerContainer {
     flex-direction: column;
     gap: 48px;
+
     padding: 64px 40px;
   }
 
@@ -526,6 +592,13 @@
   .bottomContainer {
     padding-left: 40px;
     padding-right: 40px;
+
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .legalLinks {
+    justify-content: flex-start;
   }
 }
 
@@ -572,7 +645,9 @@
 
   .linkColumn {
     flex: 0 1 calc(50% - 8px);
+    min-width: 0;
     min-height: auto;
+    box-sizing: border-box;
   }
 
   .bottomContainer {
@@ -584,8 +659,13 @@
 
   .copyright,
   .poweredBy,
-  .cookieButton {
+  .legalLink,
+  .legalDivider {
     font-size: 13px;
+  }
+
+  .legalLinks {
+    justify-content: flex-start;
   }
 }
 
@@ -629,7 +709,24 @@
   .bottomContainer {
     flex-direction: column;
     align-items: flex-start;
+
+    gap: 16px;
+
     padding: 24px 20px;
+  }
+
+  .legalLinks {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .legalLinkItem {
+    gap: 10px;
+  }
+
+  .legalLink,
+  .legalDivider {
+    font-size: 13px;
   }
 }
 
@@ -641,7 +738,7 @@
   .subscribeButton,
   .socialIcon,
   .footerLink,
-  .cookieButton {
+  .legalLink {
     transition: none;
   }
 

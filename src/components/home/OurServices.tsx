@@ -53,15 +53,14 @@ export default function OurServices() {
             id="services-heading"
             className={styles.mainHeading}
           >
-            <span className={styles.headingNormal}>Our</span>{" "}
+            <span className={styles.headingNormal}>Our Business </span>{" "}
             <span className={styles.headingScript}>
-              Services
+               Ecosystem
             </span>
           </h2>
 
           <p className={styles.headingDescription}>
-            Strategy, design, and direction for brands ready
-            to become impossible to overlook.
+            Bringing diverse businesses together to create opportunities, drive innovation, and build a stronger future.
           </p>
         </div>
 

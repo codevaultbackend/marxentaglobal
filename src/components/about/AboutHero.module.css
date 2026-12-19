@@ -10,7 +10,7 @@
   min-height: 700px;
 
   background-color: #f5f3e9;
-  color: #202020;
+  color: #c72a97;
 
   overflow: hidden;
 }
@@ -165,7 +165,7 @@
   border: none;
   border-radius: 99px;
 
-  background-color: #202020;
+  background-color: #c72a97;
   color: #ffffff;
 
   box-sizing: border-box;
@@ -178,7 +178,7 @@
 }
 
 .primaryButton:hover {
-  background-color: #383838;
+  background-color: #c72a97cc;
   transform: translateY(-2px);
 }
 
@@ -264,7 +264,7 @@
 }
 
 .secondaryButton:hover {
-  background-color: #202020;
+  background-color: #c72a97cc;
   color: #ffffff;
 
   transform: translateY(-2px);
